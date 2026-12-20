@@ -11,7 +11,13 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-export const firebaseConfigured = Object.values(config).every(Boolean);
+export const firebaseConfigured = [
+  config.apiKey,
+  config.authDomain,
+  config.projectId,
+  config.messagingSenderId,
+  config.appId
+].every(Boolean);
 const app = firebaseConfigured ? initializeApp(config) : null;
 export const auth = app ? getAuth(app) : null;
 export const db = app ? getFirestore(app) : null;
